@@ -861,5 +861,32 @@ document.getElementById('resetDataBtn').onclick=()=>resetAllData();
 
 render();setTimeout(loadLimitsCsv,300);
 </script>
+<script>
+(function warnUnsupportedBrowser() {
+  const ua = navigator.userAgent || '';
+  const standalone = navigator.standalone === true ||
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  const brands = (navigator.userAgentData && navigator.userAgentData.brands) || [];
+  const other = /(?:\bwv\b|Line\/|FBAN|FBAV|Instagram|GSA\/|MicroMessenger|KAKAOTALK|TikTok|BytedanceWebview|Edg(?:e|A|iOS)?\/|OPR\/|OPiOS\/|SamsungBrowser\/|FxiOS\/|Firefox\/|DuckDuckGo|YaBrowser\/|Vivaldi\/|UCBrowser\/|Brave\/)/i.test(ua) ||
+    brands.some(b => /^(Microsoft Edge|Samsung Internet|SamsungBrowser|Opera|Opera GX|Brave|Vivaldi|Firefox|DuckDuckGo|Yandex|YaBrowser)$/i.test(b.brand));
+
+  // A standalone launch does not establish which browser installed the app.
+  if (standalone) {
+    if (other) {
+      window.alert('Safari または Chrome をおすすめします。\n前の記録がある人は、このアイコンを消さずに、先生に相談してください。');
+    }
+    return;
+  }
+
+  const chrome = brands.length ? brands.some(b => b.brand === 'Google Chrome') :
+    /\b(?:Chrome|CriOS)\/[\d.]+(?: Mobile(?:\/\S+)?)? Safari\/[\d.]+\s*$/i.test(ua);
+  const safari = /AppleWebKit\//i.test(ua) &&
+    /\bVersion\/[\d.]+(?: Mobile(?:\/\S+)?)? Safari\/[\d.]+\s*$/i.test(ua) &&
+    !/Android|Chrom(?:e|ium)\//i.test(ua);
+  if (other || (!chrome && !safari)) {
+    window.alert('Safari または Chrome で開いてください。\nいつもホーム画面のアイコンから開く人は、そのアイコンを使ってください。\n開き方が変わると、前の記録が見えないことがあります。');
+  }
+})();
+</script>
 </body>
 </html>
